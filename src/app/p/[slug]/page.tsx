@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase";
+import { createSupabaseClient } from "@/lib/supabase";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getThemeComponent, DEFAULT_THEME, type ThemeId } from "@/components/themes";
@@ -14,6 +14,7 @@ interface PageProps {
 // Pre-render top 100 most viewed portfolios at build time
 export async function generateStaticParams() {
     try {
+        const supabase = createSupabaseClient();
         // Fetch top 100 published profiles ordered by view count
         const { data: topProfiles } = await supabase
             .from("profiles")
@@ -45,6 +46,7 @@ export async function generateStaticParams() {
 // Generate metadata for SEO
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { slug } = await params;
+    const supabase = createSupabaseClient();
 
     const { data: profile } = await supabase
         .from("profiles")
@@ -88,6 +90,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function PortfolioPage({ params }: PageProps) {
     const { slug } = await params;
+    const supabase = createSupabaseClient();
 
     const { data: profile, error } = await supabase
         .from("profiles")

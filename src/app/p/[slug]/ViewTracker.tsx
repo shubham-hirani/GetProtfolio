@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { supabase } from "@/lib/supabase";
+import { createSupabaseClient } from "@/lib/supabase";
 
 interface ViewTrackerProps {
     slug: string;
@@ -9,6 +9,7 @@ interface ViewTrackerProps {
 }
 
 export function ViewTracker({ slug, ownerId }: ViewTrackerProps) {
+    const supabase = createSupabaseClient();
     const tracked = useRef(false);
 
     useEffect(() => {

@@ -2,10 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
 // Service role client for admin operations
-const supabaseAdmin = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+// Service role client for admin operations
+function getSupabaseAdmin() {
+    return createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.SUPABASE_SERVICE_ROLE_KEY!
+    );
+}
 
 // Create Supabase client with user's access token
 function createAuthenticatedClient(accessToken: string) {
@@ -62,6 +65,7 @@ export async function GET(request: NextRequest) {
         }
 
         // Fetch all profiles belonging to this user
+        const supabaseAdmin = getSupabaseAdmin();
         const { data, error } = await supabaseAdmin
             .from("profiles")
             .select("*")
@@ -81,6 +85,7 @@ export async function GET(request: NextRequest) {
 
     // Public profile fetch by slug (for viewing published portfolios)
     if (slug) {
+        const supabaseAdmin = getSupabaseAdmin();
         const { data, error } = await supabaseAdmin
             .from("profiles")
             .select("*")
@@ -140,6 +145,7 @@ export async function PUT(request: NextRequest) {
         }
 
         // Verify ownership - the profile must belong to the authenticated user
+        const supabaseAdmin = getSupabaseAdmin();
         let profileQuery = supabaseAdmin.from("profiles").select("id, user_id");
         if (id) {
             profileQuery = profileQuery.eq("id", id);
@@ -234,6 +240,7 @@ export async function DELETE(request: NextRequest) {
     }
 
     // Verify ownership
+    const supabaseAdmin = getSupabaseAdmin();
     let profileQuery = supabaseAdmin.from("profiles").select("id, user_id");
     if (id) {
         profileQuery = profileQuery.eq("id", id);

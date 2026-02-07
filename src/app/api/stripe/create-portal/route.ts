@@ -2,12 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+function getStripeClient() {
+    return new Stripe(process.env.STRIPE_SECRET_KEY!);
+}
 
-const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+function getSupabaseClient() {
+    return createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.SUPABASE_SERVICE_ROLE_KEY!
+    );
+}
 
 export async function POST(request: NextRequest) {
     try {
@@ -19,6 +23,8 @@ export async function POST(request: NextRequest) {
                 { status: 400 }
             );
         }
+
+        const supabase = getSupabaseClient();
 
         // Get subscription from database
         const { data: subscription, error } = await supabase
@@ -33,6 +39,8 @@ export async function POST(request: NextRequest) {
                 { status: 404 }
             );
         }
+
+        const stripe = getStripeClient();
 
         // Create billing portal session
         const session = await stripe.billingPortal.sessions.create({

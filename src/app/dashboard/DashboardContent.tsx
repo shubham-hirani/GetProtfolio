@@ -38,7 +38,7 @@ import {
     Crown,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { PortfolioData, emptyPortfolioData, supabase, SectionVisibility } from "@/lib/supabase";
+import { PortfolioData, emptyPortfolioData, createSupabaseClient, SectionVisibility } from "@/lib/supabase";
 import { THEMES, getThemeComponent, type ThemeId } from "@/components/themes";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
@@ -47,6 +47,7 @@ import { useSubscription } from "@/contexts/SubscriptionContext";
 import { PremiumBadge } from "@/components/PremiumBadge";
 
 export default function DashboardContent() {
+    const supabase = createSupabaseClient();
     const searchParams = useSearchParams();
     const router = useRouter();
     const slug = searchParams.get("slug");
@@ -1389,8 +1390,8 @@ export default function DashboardContent() {
                                         <button
                                             onClick={() => setTheme("light")}
                                             className={`p-4 rounded-lg border transition-all flex flex-col items-center gap-2 ${theme === "light"
-                                                    ? "border-violet-500 bg-violet-500/10"
-                                                    : "border-zinc-700 hover:border-zinc-600"
+                                                ? "border-violet-500 bg-violet-500/10"
+                                                : "border-zinc-700 hover:border-zinc-600"
                                                 }`}
                                         >
                                             <Sun className="w-5 h-5" />
@@ -1399,8 +1400,8 @@ export default function DashboardContent() {
                                         <button
                                             onClick={() => setTheme("dark")}
                                             className={`p-4 rounded-lg border transition-all flex flex-col items-center gap-2 ${theme === "dark"
-                                                    ? "border-violet-500 bg-violet-500/10"
-                                                    : "border-zinc-700 hover:border-zinc-600"
+                                                ? "border-violet-500 bg-violet-500/10"
+                                                : "border-zinc-700 hover:border-zinc-600"
                                                 }`}
                                         >
                                             <Moon className="w-5 h-5" />
@@ -1409,8 +1410,8 @@ export default function DashboardContent() {
                                         <button
                                             onClick={() => setTheme("system")}
                                             className={`p-4 rounded-lg border transition-all flex flex-col items-center gap-2 ${theme === "system"
-                                                    ? "border-violet-500 bg-violet-500/10"
-                                                    : "border-zinc-700 hover:border-zinc-600"
+                                                ? "border-violet-500 bg-violet-500/10"
+                                                : "border-zinc-700 hover:border-zinc-600"
                                                 }`}
                                         >
                                             <Monitor className="w-5 h-5" />

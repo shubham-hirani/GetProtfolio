@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
-import { supabase } from "@/lib/supabase";
+import { createSupabaseClient } from "@/lib/supabase";
 import { SUBSCRIPTION_TIERS, SubscriptionTier, PREMIUM_THEMES, FREE_THEMES } from "@/lib/theme";
 
 interface SubscriptionContextType {
@@ -19,6 +19,7 @@ interface SubscriptionContextType {
 const SubscriptionContext = createContext<SubscriptionContextType | undefined>(undefined);
 
 export function SubscriptionProvider({ children }: { children: React.ReactNode }) {
+    const supabase = createSupabaseClient();
     const { user } = useAuth();
     const [tier, setTier] = useState<SubscriptionTier>(SUBSCRIPTION_TIERS.FREE);
     const [isLoading, setIsLoading] = useState(true);

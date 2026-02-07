@@ -36,12 +36,13 @@ import {
   BarChart3,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { supabase } from "@/lib/supabase";
+import { createSupabaseClient } from "@/lib/supabase";
 import { PRICING } from "@/lib/theme";
 
 type UploadState = "idle" | "uploading" | "parsing" | "success" | "error";
 
 export default function LandingPage() {
+  const supabase = createSupabaseClient();
   const [isDragging, setIsDragging] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [uploadState, setUploadState] = useState<UploadState>("idle");

@@ -4,10 +4,12 @@ import { extractText } from "unpdf";
 import { log } from "console";
 
 // Initialize Supabase client with service role key for server-side operations
-const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
+function getSupabaseClient() {
+    return createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    );
+}
 
 // System prompt for LLM - optimized for structured resume parsing
 const SYSTEM_PROMPT = `You are a professional resume parser. Extract data from the provided resume text and return ONLY a valid JSON object. Do not include markdown formatting or explanations.
@@ -89,6 +91,7 @@ async function callOpenRouter(resumeText: string): Promise<string> {
 
 export async function POST(request: NextRequest) {
     try {
+        const supabase = getSupabaseClient();
         const formData = await request.formData();
         const file = formData.get("file") as File;
         const userId = formData.get("userId") as string | null;

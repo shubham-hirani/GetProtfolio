@@ -10,14 +10,16 @@ export const size = {
 }
 export const contentType = 'image/png'
 
-// Create client (Edge compatible)
-const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
+function getSupabaseClient() {
+    return createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    )
+}
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params
+    const supabase = getSupabaseClient()
 
     const { data: profile } = await supabase
         .from('profiles')
